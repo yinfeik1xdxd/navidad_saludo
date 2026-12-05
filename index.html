@@ -38,6 +38,7 @@
   </main>
 
   <script src="js/nieve.js"></script>
+  <script src="js/codigo.js"></script>
   <script>
     const form = document.getElementById('formulario');
     const resultado = document.getElementById('resultado');
@@ -53,11 +54,13 @@
       const de = document.getElementById('remitente').value.trim();
       if (!nombre) return;
 
-      const url = new URL('saludo.html', location.href);
-      url.searchParams.set('para', nombre);
-      if (de) url.searchParams.set('de', de);
       const extra = document.getElementById('mensaje-extra').value.trim();
-      if (extra) url.searchParams.set('msg', extra);
+      const datos = { para: nombre };
+      if (de) datos.de = de;
+      if (extra) datos.msg = extra;
+
+      const url = new URL('saludo.html', location.href);
+      url.searchParams.set('c', Codigo.codificar(datos));
       const link = url.toString();
 
       linkInput.value = link;

@@ -1,9 +1,16 @@
 // Lógica de la página de saludo
 (() => {
   const params = new URLSearchParams(location.search);
-  const nombre = (params.get('para') || 'amigo/a').slice(0, 40);
-  const de = (params.get('de') || '').slice(0, 40);
-  const extra = (params.get('msg') || '').trim().slice(0, 300);
+  // Formato nuevo: ?c=<código>. Se siguen aceptando los links viejos (?para=&de=&msg=).
+  const datos = (params.get('c') && Codigo.decodificar(params.get('c'))) || {
+    para: params.get('para'),
+    de: params.get('de'),
+    msg: params.get('msg'),
+  };
+  const texto = (v) => (typeof v === 'string' ? v.trim() : '');
+  const nombre = (texto(datos.para) || 'amigo/a').slice(0, 40);
+  const de = texto(datos.de).slice(0, 40);
+  const extra = texto(datos.msg).slice(0, 300);
 
   const mensaje =
     'Que esta Navidad llene tu hogar de paz, amor y alegría. ' +
