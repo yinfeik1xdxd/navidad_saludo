@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crea tu saludo navideño 🎄</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="inicio">
+  <canvas id="nieve"></canvas>
+
+  <main class="tarjeta">
+    <div class="icono-grande">🎅</div>
+    <h1>Crea tu saludo de Navidad</h1>
+    <p class="sub">Escribe el nombre de la persona y te daremos un link mágico para compartir ✨</p>
+
+    <form id="formulario" autocomplete="off">
+      <input id="nombre" type="text" maxlength="40" placeholder="Nombre de la persona..." required>
+      <input id="remitente" type="text" maxlength="40" placeholder="Tu nombre (opcional)">
+      <div class="campo-mensaje">
+        <textarea id="mensaje-extra" maxlength="300" rows="3" placeholder="Mensaje personalizado (opcional) 💌"></textarea>
+        <small id="contador">0 / 300</small>
+      </div>
+      <button type="submit">🎁 Generar link</button>
+    </form>
+
+    <div id="resultado" class="oculto">
+      <p>¡Listo! Copia y comparte este link:</p>
+      <div class="link-caja">
+        <input id="link" type="text" readonly>
+        <button id="copiar" type="button">📋 Copiar</button>
+      </div>
+      <div class="acciones">
+        <a id="abrir" href="#" target="_blank">👀 Ver saludo</a>
+        <a id="whatsapp" href="#" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/nieve.js"></script>
+  <script>
+    const form = document.getElementById('formulario');
+    const resultado = document.getElementById('resultado');
+    const linkInput = document.getElementById('link');
+    const extraInput = document.getElementById('mensaje-extra');
+    extraInput.addEventListener('input', () => {
+      document.getElementById('contador').textContent = `${extraInput.value.length} / 300`;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const de = document.getElementById('remitente').value.trim();
+      if (!nombre) return;
+
+      const url = new URL('saludo.html', location.href);
+      url.searchParams.set('para', nombre);
+      if (de) url.searchParams.set('de', de);
+      const extra = document.getElementById('mensaje-extra').value.trim();
+      if (extra) url.searchParams.set('msg', extra);
+      const link = url.toString();
+
+      linkInput.value = link;
+      document.getElementById('abrir').href = link;
+      const msg = `🎄 ¡${nombre}, tengo un mensaje navideño para ti! Ábrelo aquí: ${link}`;
+      document.getElementById('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      resultado.classList.remove('oculto');
+    });
+
+    document.getElementById('copiar').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText(linkInput.value);
+      } catch {
+        linkInput.select();
+        document.execCommand('copy');
+      }
+      e.target.textContent = '✅ Copiado';
+      setTimeout(() => (e.target.textContent = '📋 Copiar'), 2000);
+    });
+  </script>
+</body>
+</html>

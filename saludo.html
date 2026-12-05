@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Un saludo navideño para ti</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="saludo">
+  <canvas id="nieve"></canvas>
+
+  <!-- Guirnalda de luces -->
+  <ul class="luces" id="luces"></ul>
+
+  <!-- Estrellas del cielo -->
+  <div class="cielo" id="cielo"></div>
+
+  <!-- Santa volando -->
+  <div class="trineo">🦌🦌🛷🎅</div>
+
+  <!-- Pantalla inicial: regalo cerrado (necesario para que suene la música) -->
+  <div id="portada" class="portada">
+    <div class="regalo">🎁</div>
+    <p id="texto-portada">¡Tienes un regalo!</p>
+    <button id="abrir-regalo">Toca para abrir ✨</button>
+  </div>
+
+  <!-- Contenido del saludo -->
+  <main id="contenido" class="contenido oculto">
+    <div class="arbol">
+      <span class="estrella-arbol">⭐</span>
+      <div class="arbol-cuerpo">🎄</div>
+    </div>
+
+    <h1 class="titulo">
+      <span class="feliz">¡Feliz Navidad,</span>
+      <span id="nombre" class="nombre"></span>
+    </h1>
+
+    <p id="mensaje" class="mensaje"></p>
+    <div id="caja-extra" class="mensaje-extra oculto">
+      <span class="sobre">💌</span>
+      <p id="mensaje-extra"></p>
+    </div>
+    <p id="firma" class="firma oculto"></p>
+
+    <div class="adornos">
+      <span>🔔</span><span>🎁</span><span>⛄</span><span>🦌</span><span>🍪</span><span>🧦</span>
+    </div>
+
+    <a class="crear-propio" href="index.html">🎅 Crea tu propio saludo</a>
+  </main>
+
+  <button id="sonido" class="sonido oculto" title="Música">🔊</button>
+
+  <script src="js/nieve.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/saludo.js"></script>
+</body>
+</html>
